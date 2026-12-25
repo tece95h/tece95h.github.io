@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小草mv_小草mv在线观看_小草mv官网</title>
+<meta name="description" content="小草mv在线观看平台，汇集原创音乐人的高清热门MV、每日更新的音乐视频榜单与幕后短片，界面清爽、播放流畅，带来自然的音乐影像体验。">
+<meta name="keywords" content="小草mv,小草mv在线观看,音乐视频,原创MV,高清MV,音乐短片">
+<meta name="theme-color" content="#0e7a52">
+<link rel="canonical" href="https://www.xiaocaomv.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "小草mv",
+  "alternateName": "小草mv在线观看",
+  "url": "https://www.xiaocaomv.com/",
+  "description": "小草mv是一个专注原创音乐视频的平台，提供高清热门MV、每日更新的播放榜单与创作者投稿通道。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.xiaocaomv.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "小草mv",
+    "url": "https://www.xiaocaomv.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.xiaocaomv.com/logo.png"
+    }
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#0e7a52;
+  --brand-soft:#17a06b;
+  --brand-tint:#e3f4ec;
+  --ink:#12261f;
+  --muted:#5b7169;
+  --line:#d7e6df;
+  --bg:#f3f8f5;
+  --card:#ffffff;
+  --warm:#e0a83c;
+  --radius:14px;
+  --shadow:0 10px 26px rgba(18,38,31,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:1rem;
+  line-height:1.78;
+  color:var(--ink);
+  background:var(--bg);
+}
+h1,h2,h3{line-height:1.32;margin:0 0 .6em}
+h1{font-size:clamp(2.1rem,6vw,3.4rem);letter-spacing:.02em}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+h3{font-size:1.05rem}
+p{margin:0 0 1em}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto;display:block}
+ul{list-style:none;margin:0;padding:0}
+:focus-visible{outline:3px solid var(--brand-soft);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1160px,92vw);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 头部导航 */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.93);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.85rem 0;position:relative;
+}
+.logo{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:1.28rem;font-weight:800;letter-spacing:.03em;color:var(--ink);
+}
+.logo::before{
+  content:"";width:.6rem;height:1.25rem;border-radius:4px;
+  background:linear-gradient(180deg,var(--brand-soft),var(--brand));
+  transform:rotate(-8deg);
+}
+.logo:hover{text-decoration:none;color:var(--brand)}
+.primary-nav{display:flex;align-items:center;gap:clamp(.8rem,2.1vw,1.7rem)}
+.primary-nav a{
+  color:var(--ink);font-size:.95rem;padding:.35rem 0;
+  border-bottom:2px solid transparent;transition:color .2s,border-color .2s;
+}
+.primary-nav a:hover,.primary-nav a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none}
+.nav-toggle{
+  display:none;width:44px;height:40px;padding:0;
+  border:1px solid var(--line);border-radius:10px;background:#fff;
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;
+}
+.nav-toggle span{width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* 主视觉 */
+.hero{
+  position:relative;overflow:hidden;
+  padding:clamp(2.6rem,7vw,5rem) 0 clamp(2.2rem,5vw,3.6rem);
+  background:
+    radial-gradient(110% 80% at 88% 0%, #dff3e8 0%, rgba(223,243,232,0) 58%),
+    radial-gradient(85% 70% at 0% 105%, #f6f0dd 0%, rgba(246,240,221,0) 55%),
+    linear-gradient(180deg,#ffffff 0%, var(--bg) 100%);
+}
+.hero-inner{
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+  gap:clamp(1.5rem,4vw,3rem);align-items:center;
+}
+.eyebrow{
+  display:inline-block;margin:0 0 1rem;
+  padding:.28rem .9rem;border-radius:999px;
+  background:var(--brand-tint);color:var(--brand);
+  font-size:.8rem;letter-spacing:.08em;font-weight:600;
+}
+.hero h1{margin-bottom:.4em}
+.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:#28453a;max-width:44ch}
+.hero-note{color:var(--muted);font-size:.95rem;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0 0}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.82rem 1.6rem;border-radius:999px;border:1px solid transparent;
+  font:inherit;font-size:.96rem;font-weight:600;cursor:pointer;
+  transition:transform .2s,box-shadow .2s,background-color .2s,color .2s,border-color .2s;
+  text-decoration:none;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:#0a6645;transform:translateY(-2px);box-shadow:0 12px 22px rgba(14,122,82,.24);text-decoration:none}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);text-decoration:none;transform:translateY(-2px)}
+.btn-light{background:#fff;color:var(--brand)}
+.btn-light:hover{background:#eafaf1;text-decoration:none;transform:translateY(-2px)}
+.btn-outline-light{background:transparent;border-color:rgba(255,255,255,.62);color:#fff}
+.btn-outline-light:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.hero-figure{
+  margin:0;border-radius:20px;overflow:hidden;background:#fff;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-figure figcaption{
+  padding:.7rem 1rem;font-size:.82rem;color:var(--muted);
+  border-top:1px solid var(--line);background:#fff;
+}
+.stats{
+  display:flex;flex-wrap:wrap;gap:clamp(1rem,4vw,2.6rem);
+  margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--line);
+}
+.stat strong{display:block;font-size:clamp(1.35rem,3vw,1.9rem);color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:.84rem;color:var(--muted)}
+
+/* 通用区块 */
+.section{padding:clamp(2.6rem,6.5vw,4.4rem) 0}
+.section-head{max-width:62ch;margin-bottom:1.9rem}
+.section-head h2{margin-bottom:.35em}
+.section-head p{color:var(--muted);margin:0}
+
+/* 筛选 */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;
+  justify-content:space-between;margin-bottom:1.5rem;
+}
+.search-box{
+  display:flex;align-items:center;gap:.55rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.5rem 1rem;flex:1 1 250px;max-width:420px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.search-box:focus-within{border-color:var(--brand-soft);box-shadow:0 0 0 3px rgba(23,160,107,.14)}
+.search-box input{border:0;outline:0;background:transparent;font:inherit;font-size:.95rem;width:100%;color:var(--ink)}
+.search-box .icon{color:var(--brand);font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:999px;padding:.38rem 1rem;font:inherit;font-size:.86rem;
+  cursor:pointer;transition:background-color .2s,color .2s,border-color .2s;
+}
+.chip:hover{border-color:var(--brand-soft);color:var(--brand)}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-note{font-size:.85rem;color:var(--muted);margin:0 0 1rem}
+
+/* MV 卡片网格 */
+.mv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:clamp(1rem,2.2vw,1.6rem)}
+.mv-card{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.mv-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bfe0d1}
+.mv-card.is-hidden{display:none}
+.mv-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--brand-tint)}
+.mv-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.mv-card:hover .mv-thumb img{transform:scale(1.06)}
+.mv-duration{
+  position:absolute;right:.6rem;bottom:.6rem;
+  background:rgba(18,38,31,.78);color:#fff;font-size:.74rem;
+  padding:.12rem .5rem;border-radius:6px;font-variant-numeric:tabular-nums;
+}
+.mv-tag{
+  position:absolute;left:.6rem;top:.6rem;
+  background:rgba(255,255,255,.92);color:var(--brand);
+  font-size:.74rem;padding:.12rem .55rem;border-radius:999px;font-weight:600;
+}
+.mv-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.mv-body h3{margin:0;font-size:1rem}
+.mv-meta{margin:0;font-size:.82rem;color:var(--muted)}
+.mv-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:.5rem}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;
+  border:1px solid var(--line);background:#fff;color:var(--muted);
+  border-radius:999px;padding:.32rem .85rem;font:inherit;font-size:.82rem;
+  cursor:pointer;transition:background-color .2s,color .2s,border-color .2s;
+}
+.act:hover{border-color:var(--brand-soft);color:var(--brand)}
+.like-btn.is-active{color:#b8392b;border-color:#f0ccc6;background:#fdf2f0}
+.fav-btn.is-active{color:var(--brand);border-color:#bfe0d1;background:var(--brand-tint)}
+.empty{
+  margin-top:1.4rem;padding:1.6rem;text-align:center;color:var(--muted);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+}
+.empty[hidden]{display:none}
+
+/* 榜单 */
+.chart-list{display:grid;gap:.75rem}
+.chart-item{
+  display:flex;align-items:center;gap:clamp(.7rem,2vw,1.2rem);
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:.85rem 1.1rem;transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.chart-item:hover{border-color:#bfe0d1;box-shadow:var(--shadow);transform:translateX(3px)}
+.chart-rank{
+  flex:0 0 auto;width:2.1rem;text-align:center;
+  font-weight:800;font-size:1.15rem;color:var(--brand);font-variant-numeric:tabular-nums;
+}
+.chart-item:first-child .chart-rank{color:var(--warm)}
+.chart-info{flex:1 1 auto;min-width:0}
+.chart-info h3{margin:0;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart-info p{margin:.15rem 0 0;font-size:.81rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart-play{flex:0 0 auto;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* 关于 */
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.about-text p{color:#2c473d}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:1rem}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.05rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bfe0d1}
+.feature h3{margin:0 0 .3rem;font-size:.96rem;color:var(--brand)}
+.feature p{margin:0;font-size:.84rem;color:var(--muted)}
+
+/* FAQ */
+.faq-list{display:grid;gap:.75rem;max-width:840px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.faq-item.open{border-color:#bfe0d1;box-shadow:var(--shadow)}
+.faq-h{margin:0}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  background:transparent;border:0;padding:1rem 1.1rem;text-align:left;
+  font:inherit;font-size:.98rem;font-weight:600;color:var(--ink);cursor:pointer;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .ico{
+  flex:0 0 auto;width:1.45rem;height:1.45rem;display:grid;place-items:center;
+  border-radius:50%;background:var(--brand-tint);color:var(--brand);
+  font-size:.9rem;line-height:1;transition:transform .25s;
+}
+.faq-item.open .faq-q .ico{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.1rem 1.1rem;color:var(--muted);font-size:.92rem}
+.faq-item.open .faq-a{display:block}
+.faq-a p{margin:0}
+
+/* 联系面板 */
+.contact-panel{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:1.6rem;align-items:center;
+  background:linear-gradient(135deg,var(--brand) 0%,#0a6645 58%,#07563a 100%);
+  color:#fff;border-radius:20px;padding:clamp(1.6rem,4.5vw,2.8rem);
+  box-shadow:0 18px 36px rgba(10,102,69,.24);
+}
+.contact-panel h2{color:#fff;margin-bottom:.4em}
+.contact-panel p{color:rgba(255,255,255,.85);margin:0;max-width:52ch;font-size:.95rem}
+.contact-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+
+/* 页脚 */
+.site-footer{background:#0f241d;color:#c7dbd2;padding:2.4rem 0 1.8rem}
+.footer-inner{display:flex;flex-wrap:wrap;gap:1.6rem;justify-content:space-between;align-items:flex-start}
+.footer-brand{max-width:34ch}
+.footer-brand strong{display:block;color:#fff;font-size:1.1rem;letter-spacing:.03em;margin-bottom:.4rem}
+.footer-brand p{margin:0;font-size:.86rem;color:#9fb8af}
+.footer-nav{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem}
+.footer-nav a{color:#c7dbd2;font-size:.88rem}
+.footer-nav a:hover{color:#fff}
+.footer-bottom{
+  margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);
+  font-size:.82rem;color:#8ba49b;display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;justify-content:space-between;
+}
+
+/* 回到顶部 & 提示 */
+.to-top{
+  position:fixed;right:clamp(1rem,3vw,2rem);bottom:clamp(1rem,3vw,2rem);
+  width:46px;height:46px;border-radius:50%;border:0;
+  background:var(--brand);color:#fff;font-size:1.05rem;cursor:pointer;
+  box-shadow:0 10px 22px rgba(14,122,82,.34);z-index:60;
+  opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:opacity .25s,transform .25s,visibility .25s,background-color .2s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:#0a6645}
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,1.2rem);
+  background:#12261f;color:#fff;padding:.7rem 1.35rem;border-radius:999px;
+  font-size:.9rem;line-height:1.4;max-width:min(86vw,420px);text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;z-index:70;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-inner{gap:2rem}
+  .about-grid{gap:1.8rem}
+  .contact-panel{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  html{scroll-padding-top:70px}
+  .nav-toggle{display:flex}
+  .primary-nav{
+    position:absolute;top:calc(100% + .5rem);left:0;right:0;
+    display:none;flex-direction:column;align-items:stretch;gap:0;
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);padding:.3rem 1rem .7rem;
+  }
+  .primary-nav.open{display:flex}
+  .primary-nav a{padding:.78rem 0;border-bottom:1px dashed var(--line);font-size:1rem}
+  .primary-nav a:last-child{border-bottom:0}
+  .hero-inner{grid-template-columns:1fr}
+  .hero-figure{order:-1}
+  .stats{gap:1rem 2rem}
+  .filter-bar{flex-direction:column;align-items:stretch}
+  .search-box{max-width:none}
+  .about-grid{grid-template-columns:1fr}
+  .chart-play{display:none}
+  .footer-inner{gap:1.2rem}
+}
+@media (max-width:480px){
+  .mv-grid{grid-template-columns:1fr}
+  .btn{padding:.75rem 1.3rem;font-size:.92rem}
+  .contact-actions .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">小草mv</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="primary-nav" id="primaryNav" aria-label="主导航">
+      <a href="#featured">精选MV</a>
+      <a href="#charts">热门榜单</a>
+      <a href="#about">关于小草mv</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系合作</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">音乐视频 · 原创影像 · 每日更新</p>
+        <h1 id="hero-title">小草mv</h1>
+        <p class="lead">小草mv在线观看，看到的是原创音乐人用画面写下的旋律。我们把镜头交给歌手，把光线留给现场，每一支 MV 都像一片刚冒出地面的草地——干净、鲜活、有呼吸感。</p>
+        <p class="hero-note">从清晨草坡的民谣吉他，到 livehouse 午夜的电子合成器，曲库每天新增约十二支作品，支持 1080P 与 4K 自适应播放，无需安装任何插件。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#featured">观看今日推荐</a>
+          <a class="btn btn-ghost" href="#about">了解小草mv</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>1280+</strong><span>已上线作品</span></div>
+          <div class="stat"><strong>12</strong><span>每日更新支数</span></div>
+          <div class="stat"><strong>360</strong><span>合作音乐人</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=70" alt="小草mv拍摄现场，舞台灯光下的音乐人正在演唱" width="900" height="675" loading="eager">
+        <figcaption>现场收音 · 1080P / 4K 自适应清晰度</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="featured" aria-labelledby="featured-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="featured-title">精选MV，今日推荐</h2>
+        <p>按风格筛选，或直接搜索歌名与音乐人。小草mv的曲库每天补新，点开卡片即可查看完整影像与幕后花絮。</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <span class="icon" aria-hidden="true">⌕</span>
+          <label class="sr-only" for="mvSearch">搜索歌名、音乐人或风格</label>
+          <input id="mvSearch" type="search" placeholder="搜索歌名 / 音乐人 / 风格" autocomplete="off">
+        </div>
+        <div class="chips" role="group" aria-label="按风格筛选">
+          <button class="chip is-active" type="button" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-tag="流行" aria-pressed="false">流行</button>
+          <button class="chip" type="button" data-tag="民谣" aria-pressed="false">民谣</button>
+          <button class="chip" type="button" data-tag="电子" aria-pressed="false">电子</button>
+          <button class="chip" type="button" data-tag="现场" aria-pressed="false">现场</button>
+        </div>
+      </div>
+
+      <p class="result-note" id="mvCount">共 6 支 MV</p>
+
+      <div class="mv-grid">
+        <article class="mv-card" data-title="晨风里的和弦" data-artist="林间乐队" data-tags="流行">
+          <div class="mv-thumb">
+            <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=800&q=70" alt="小草mv《晨风里的和弦》音乐视频封面，乐队在清晨草坡上弹唱" width="800" height="500" loading="lazy">
+            <span class="mv-tag">流行</span>
+            <span class="mv-duration">04:12</span>
+          </div>
+          <div class="mv-body">
+            <h3>《晨风里的和弦》</h3>
+            <p class="mv-meta">林间乐队 · 播放 24.6 万</p>
+            <div class="mv-actions">
+              <button class="act like-btn" type="button" aria-pressed="false" aria-label="为《晨风里的和弦》点赞"><span aria-hidden="true">♥</span> <span class="count">1286</span></button>
+              <button class="act fav-btn" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="mv-card" data-title="远山回声" data-artist="陈屿" data-tags="民谣">
+          <div class="mv-thumb">
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=70" alt="民谣作品《远山回声》音乐视频画面，歌手抱着木吉他站在山路上" width="800" height="500" loading="lazy">
+            <span class="mv-tag">民谣</span>
+            <span class="mv-duration">03:48</span>
+          </div>
+          <div class="mv-body">
+            <h3>《远山回声》</h3>
+            <p class="mv-meta">陈屿 · 播放 18.3 万</p>
+            <div class="mv-actions">
+              <button class="act like-btn" type="button" aria-pressed="false" aria-label="为《远山回声》点赞"><span aria-hidden="true">♥</span> <span class="count">942</span></button>
+              <button class="act fav-btn" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="mv-card" data-title="霓虹水纹" data-artist="电子双人组" data-tags="电子">
+          <div class="mv-thumb">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=70" alt="电子风格MV《霓虹水纹》封面，合成器与霓虹灯影交织的舞台" width="800" height="500" loading="lazy">
+            <span class="mv-tag">电子</span>
+            <span class="mv-duration">05:02</span>
+          </div>
+          <div class="mv-body">
+            <h3>《霓虹水纹》</h3>
+            <p class="mv-meta">电子双人组 · 播放 31.5 万</p>
+            <div class="mv-actions">
+              <button class="act like-btn" type="button" aria-pressed="false" aria-label="为《霓虹水纹》点赞"><span aria-hidden="true">♥</span> <span class="count">1731</span></button>
+              <button class="act fav-btn" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="mv-card" data-title="夏夜草坪派对" data-artist="现场实录" data-tags="现场">
+          <div class="mv-thumb">
+            <img src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?auto=format&fit=crop&w=800&q=70" alt="现场实录《夏夜草坪派对》音乐视频截图，观众举起手机灯光" width="800" height="500" loading="lazy">
+            <span class="mv-tag">现场</span>
+            <span class="mv-duration">06:20</span>
+          </div>
+          <div class="mv-body">
+            <h3>《夏夜草坪派对》</h3>
+            <p class="mv-meta">现场实录 · 播放 12.9 万</p>
+            <div class="mv-actions">
+              <button class="act like-btn" type="button" aria-pressed="false" aria-label="为《夏夜草坪派对》点赞"><span aria-hidden="true">♥</span> <span class="count">688</span></button>
+              <button class="act fav-btn" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="mv-card" data-title="纸飞机与海岸线" data-artist="苏念" data-tags="民谣">
+          <div class="mv-thumb">
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=70" alt="《纸飞机与海岸线》MV画面，海边公路与飘落的纸飞机" width="800" height="500" loading="lazy">
+            <span class="mv-tag">民谣</span>
+            <span class="mv-duration">03:35</span>
+          </div>
+          <div class="mv-body">
+            <h3>《纸飞机与海岸线》</h3>
+            <p class="mv-meta">苏念 · 播放 9.7 万</p>
+            <div class="mv-actions">
+              <button class="act like-btn" type="button" aria-pressed="false" aria-label="为《纸飞机与海岸线》点赞"><span aria-hidden="true">♥</span> <span class="count">517</span></button>
+              <button class="act fav-btn" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="mv-card" data-title="光合作用" data-artist="小草mv原创" data-tags="流行">
+          <div class="mv-thumb">
+            <img src="https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=800&q=70" alt="平台原创企划《光合作用》MV封面，六位音乐人在草地上合奏" width="800" height="500" loading="lazy">
+            <span class="mv-tag">流行</span>
+            <span class="mv-duration">04:05</span>
+          </div>
+          <div class="mv-body">
+            <h3>《光合作用》</h3>
+            <p class="mv-meta">小草mv原创 · 播放 58.2 万</p>
+            <div class="mv-actions">
+              <button class="act like-btn" type="button" aria-pressed="false" aria-label="为《光合作用》点赞"><span aria-hidden="true">♥</span> <span class="count">2804</span></button>
+              <button class="act fav-btn" type="button" aria-pressed="false">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty" id="mvEmpty" hidden>没有找到匹配的 MV，换个关键词或切换风格试试。</p>
+    </div>
+  </section>
+
+  <section class="section" id="charts" aria-labelledby="charts-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="charts-title">本周热门榜单</h2>
+        <p>榜单由最近七天的完整播放量、收藏量与完播率共同计算，每周一上午更新。编辑会为每一支上升作品补写一段简评。</p>
+      </div>
+      <ol class="chart-list">
+        <li class="chart-item">
+          <span class="chart-rank">1</span>
+          <div class="chart-info">
+            <h3>《光合作用》· 小草mv原创</h3>
+            <p>六人合奏的夏日企划，副歌段一镜到底 · 上升 4 位</p>
+          </div>
+          <span class="chart-play">58.2 万播放</span>
+        </li>
+        <li class="chart-item">
+          <span class="chart-rank">2</span>
+          <div class="chart-info">
+            <h3>《霓虹水纹》· 电子双人组</h3>
+            <p>合成器与水面倒影的慢镜头对位 · 排名持平</p>
+          </div>
+          <span class="chart-play">31.5 万播放</span>
+        </li>
+        <li class="chart-item">
+          <span class="chart-rank">3</span>
+          <div class="chart-info">
+            <h3>《晨风里的和弦》· 林间乐队</h3>
+            <p>清晨六点的草坡收音，全程无棚内补录 · 上升 2 位</p>
+          </div>
+          <span class="chart-play">24.6 万播放</span>
+        </li>
+        <li class="chart-item">
+          <span class="chart-rank">4</span>
+          <div class="chart-info">
+            <h3>《远山回声》· 陈屿</h3>
+            <p>木吉他与山路脚步声构成的自然节拍 · 新上榜</p>
+          </div>
+          <span class="chart-play">18.3 万播放</span>
+        </li>
+        <li class="chart-item">
+          <span class="chart-rank">5</span>
+          <div class="chart-info">
+            <h3>《夏夜草坪派对》· 现场实录</h3>
+            <p>把灯光交给台下每一位举起手机的听众 · 下降 1 位</p>
+          </div>
+          <span class="chart-play">12.9 万播放</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div class="about-text">
+        <h2 id="about-title">关于小草mv：把镜头交给做音乐的人</h2>
+        <p>小草mv成立于 2024 年春天，是一支由摄像、录音、剪辑与内容编辑组成的音乐视频团队。我们相信一支 MV 的价值不只在发布当天，因此从选题、拍摄到上线，每一步都按“可以反复观看”的标准去做。</p>
+        <p>我们习惯在拍摄前先把歌听完整遍，再去想镜头应该怎样呼吸。民谣可以是清晨六点的草坡，电子可以是霓虹下晃动的倒影，现场可以是把光交给台下每一位听众。</p>
+        <p>目前平台已上线 1280 支作品，与 360 位音乐人保持长期合作，曲库每日新增约 12 支视频，并提供 1080P 与 4K 自适应清晰度。所有内容均在获得创作者授权后发布，播放页不插入弹窗广告。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <h3>高清自适应</h3>
+          <p>1080P 与 4K 无缝切换，弱网自动降低码率，优先保证播放连续。</p>
+        </article>
+        <article class="feature">
+          <h3>无干扰播放</h3>
+          <p>播放页只保留进度条与字幕开关，不遮挡画面，也不打断节奏。</p>
+        </article>
+        <article class="feature">
+          <h3>创作者投稿</h3>
+          <p>开放投稿入口，提交作品与授权说明后，审片完成通常 48 小时内反馈。</p>
+        </article>
+        <article class="feature">
+          <h3>收藏与续看</h3>
+          <p>登录后自动记录观看位置与收藏列表，换设备也能接着看下去。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title">常见问题</h2>
+        <p>关于观看、画质、投稿与榜单规则的高频疑问，点开即可查看说明。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3 class="faq-h">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a1">小草mv在线观看需要注册账号吗？<span class="ico" aria-hidden="true">+</span></button>
+          </h3>
+          <div class="faq-a" id="faq-a1"><p>不需要。打开页面就可以直接观看全部公开发布的曲目；注册账号后可以同步收藏列表、观看进度以及新片上线提醒。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-h">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2">播放画质与加载速度怎么样？<span class="ico" aria-hidden="true">+</span></button>
+          </h3>
+          <div class="faq-a" id="faq-a2"><p>平台提供 1080P 与 4K 两档自适应清晰度，播放器会根据当前网络状况选择码率，弱网环境优先保证不卡顿、不中断。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-h">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3">可以投稿自己的 MV 吗？<span class="ico" aria-hidden="true">+</span></button>
+          </h3>
+          <div class="faq-a" id="faq-a3"><p>可以。通过页面底部的联系入口提交作品链接与授权说明，审片完成后通常 48 小时内给出反馈，通过后会安排上线档期并同步进入投稿专区。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-h">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4">榜单排名是怎么计算的？<span class="ico" aria-hidden="true">+</span></button>
+          </h3>
+          <div class="faq-a" id="faq-a4"><p>榜单综合最近七天的完整播放量、收藏量与完播率加权排序，每周一上午更新一次；重复刷量、异常停留的数据会被系统过滤。</p></div>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-h">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5">手机端观看体验如何？<span class="ico" aria-hidden="true">+</span></button>
+          </h3>
+          <div class="faq-a" id="faq-a5"><p>页面采用响应式布局，手机、平板与桌面端都能正常浏览与播放，横屏时画面自动铺满，字幕与进度条不会遮挡人物。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-panel">
+        <div>
+          <h2 id="contact-title">联系与合作</h2>
+          <p>投稿、商务合作、版权申诉与媒体采访，都可以通过下面的入口联系我们。工作时间：周一至周五 10:00–19:00，邮件通常在两个工作日内回复。</p>
+        </div>
+        <div class="contact-actions">
+          <button class="btn btn-light" type="button" id="copyLink">复制本页链接</button>
+          <a class="btn btn-outline-light" href="#featured">回到精选MV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>小草mv</strong>
+        <p>专注原创音乐视频的平台，用镜头记录旋律生长的过程。小草mv在线观看，随时打开，随时播放。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="#featured">精选MV</a>
+        <a href="#charts">热门榜单</a>
+        <a href="#about">关于小草mv</a>
+        <a href="#faq">常见问题</a>
+        <a href="#contact">联系合作</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 小草mv 版权所有</span>
+      <span>内容均由创作者授权发布 · 音乐视频 · 高清MV</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+
+  nav.addEventListener('click', function(e){
+    if (e.target.tagName === 'A' && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', '展开导航菜单');
+    }
+  });
+
+  /* 提示条 */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2300);
+  }
+
+  /* 搜索与标签筛选 */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.mv-card'));
+  var searchInput = document.getElementById('mvSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var emptyBox = document.getElementById('mvEmpty');
+  var resultNote = document.getElementById('mvCount');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+
+    cards.forEach(function(card){
+      var tags = (card.dataset.tags || '').split(',');
+      var haystack = ((card.dataset.title || '') + ' ' + (card.dataset.artist || '') + ' ' + (card.dataset.tags || '')).toLowerCase();
+      var tagOk = (activeTag === '全部') || tags.indexOf(activeTag) > -1;
+      var qOk = !q || haystack.indexOf(q) > -1;
+      var ok = tagOk && qOk;
+      card.classList.toggle('is-hidden', !ok);
+      if (ok) { shown++; }
+    });
+
+    emptyBox.hidden = shown > 0;
+    if (q || activeTag !== '全部') {
+      resultNote.textContent = '筛选出 ' + shown + ' 支 MV';
+    } else {
+      resultNote.textContent = '共 ' + cards.length + ' 支 MV';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){
+        c.classList.remove('is-active');
+        c.setAttribute('aria-pressed', 'false');
+      });
+      chip.classList.add('is-active');
+      chip.setAttribute('aria-pressed', 'true');
+      activeTag = chip.dataset.tag;
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+  applyFilter();
+
+  /* 点赞状态与数字变化 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.count');
+      var liked = btn.classList.toggle('is-active');
+      var n = parseInt(countEl.textContent, 10) || 0;
+      n += liked ? 1 : -1;
+      countEl.textContent = String(n);
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    });
+  });
+
+  /* 收藏状态切换 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('is-active');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '已收藏' : '收藏';
+      toast(on ? '已加入我的收藏' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 复制链接 */
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        resolve();
+      } catch (err) {
+        reject(err);
+      }
+      document.body.removeChild(ta);
+    });
+  }
+
+  document.getElementById('copyLink').addEventListener('click', function(){
+    copyText(window.location.href).then(function(){
+      toast('链接已复制，分享给朋友一起看吧');
+    }).catch(function(){
+      toast('复制失败，请手动复制地址栏链接');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  function syncToTop(){
+    if (window.pageYOffset > 420) {
+      toTop.classList.add('show');
+    } else {
+      toTop.classList.remove('show');
+    }
+  }
+  window.addEventListener('scroll', syncToTop, {passive: true});
+  syncToTop();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
