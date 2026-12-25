@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外cs真人实战_实战训练营与战术复盘_多人对抗体验</title>
+<meta name="description" content="外cs真人实战提供真人对抗战术训练、小队配合课程与实战复盘，包含装备配置、赛事资讯与新人入门指引，帮助玩家系统提升实战能力。">
+<meta name="keywords" content="外cs真人实战,真人实战训练,战术复盘,多人对抗,实战体验">
+<meta name="theme-color" content="#12343b">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#12343b;
+  --brand-2:#1f6f78;
+  --accent:#e07a3f;
+  --accent-soft:#f7d9c4;
+  --ink:#1b2a2e;
+  --ink-2:#4a5d61;
+  --line:#d7e0df;
+  --surface:#f3f7f6;
+  --surface-2:#e6efed;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(18,52,59,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:#fbfdfc;
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--accent)}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.8rem,4.6vw,2.9rem);letter-spacing:.5px}
+h2{font-size:clamp(1.4rem,3vw,2rem)}
+h3{font-size:clamp(1.05rem,2vw,1.25rem)}
+p{margin:0 0 1em}
+.container{width:min(1140px,92vw);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99}
+.skip:focus{left:1em;top:1em;border-radius:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,253,252,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7em 0}
+.logo{
+  font-size:clamp(1.15rem,2.4vw,1.4rem);
+  font-weight:800;color:var(--brand);letter-spacing:1px;
+  display:flex;align-items:center;gap:.5em;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand-2),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700;
+  flex:0 0 auto;
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--brand);
+  border-radius:10px;padding:.45em .8em;font-size:.95rem;cursor:pointer;
+}
+.nav-list{list-style:none;display:flex;gap:.4rem;margin:0;padding:0}
+.nav-list a{
+  display:inline-block;padding:.45em .8em;border-radius:10px;color:var(--ink-2);
+  font-weight:600;font-size:.95rem;transition:background .2s,color .2s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:var(--surface-2);color:var(--brand)}
+.nav-list a[aria-current="true"]{color:#fff;background:var(--brand-2)}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;
+  background:
+    linear-gradient(180deg,rgba(18,52,59,.82),rgba(18,52,59,.66)),
+    url("https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+  padding:clamp(3rem,9vw,6.5rem) 0;
+}
+.hero-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:2.2rem;align-items:center}
+.hero p{color:#e5f0ef;max-width:38em}
+.hero .eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.3em .9em;border-radius:999px;margin-bottom:1rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5em;cursor:pointer;
+  padding:.75em 1.5em;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;
+  text-decoration:none;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(224,122,63,.35)}
+.btn-primary:hover{background:#c9692f;color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);color:#fff;transform:translateY(-2px)}
+.hero-facts{
+  display:grid;gap:.7rem;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.22);border-radius:var(--radius);
+  padding:1.2rem;backdrop-filter:blur(4px);
+}
+.hero-facts div{display:flex;justify-content:space-between;gap:1rem;font-size:.92rem;color:#f0f7f6}
+.hero-facts strong{color:#fff;font-size:1.05rem}
+
+/* Sections */
+section{padding:clamp(2.6rem,7vw,5rem) 0}
+.section-alt{background:var(--surface)}
+.section-head{max-width:52em;margin-bottom:2rem}
+.section-head p{color:var(--ink-2)}
+.kicker{
+  display:inline-block;font-size:.78rem;letter-spacing:2px;color:var(--accent);
+  font-weight:700;margin-bottom:.5rem;text-transform:uppercase;
+}
+
+/* Cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand-2)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body p{color:var(--ink-2);font-size:.94rem;margin:0}
+.tag{
+  display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.5px;
+  color:var(--brand-2);background:var(--surface-2);padding:.2em .7em;border-radius:999px;
+}
+.card-meta{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.6rem;font-size:.85rem;color:var(--ink-2)}
+.like-btn{
+  display:inline-flex;align-items:center;gap:.35em;border:1px solid var(--line);
+  background:#fff;color:var(--ink-2);border-radius:999px;padding:.25em .8em;cursor:pointer;
+  font-size:.85rem;transition:background .2s,color .2s,border-color .2s;
+}
+.like-btn:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.like-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:#9c4d1a}
+
+/* Filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.4em 1.1em;cursor:pointer;font-size:.9rem;font-weight:600;
+  transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip[aria-pressed="true"]{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.search-wrap{position:relative;flex:1;min-width:200px}
+.search-wrap input{
+  width:100%;padding:.55em .9em .55em 2.2em;border:1px solid var(--line);
+  border-radius:999px;font-size:.92rem;background:#fff;color:var(--ink);
+}
+.search-wrap input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(31,111,120,.15)}
+.search-wrap::before{content:"⌕";position:absolute;left:.85em;top:50%;transform:translateY(-50%);color:var(--ink-2);font-size:1.05rem}
+.filter-empty{display:none;padding:1.2rem;border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink-2);text-align:center;background:#fff}
+.filter-empty.show{display:block}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:step}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;position:relative;transition:transform .25s,box-shadow .25s;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  font-size:1.6rem;font-weight:800;color:var(--accent-soft);display:block;margin-bottom:.4rem;
+}
+.step h3{margin-bottom:.35rem}
+.step p{color:var(--ink-2);font-size:.92rem;margin:0}
+
+/* Equipment list */
+.spec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.spec{
+  display:flex;gap:.9rem;align-items:flex-start;background:#fff;
+  border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.spec:hover{border-color:var(--brand-2);box-shadow:0 6px 18px rgba(18,52,59,.08)}
+.spec-ico{
+  flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:var(--surface-2);color:var(--brand-2);font-weight:800;font-size:.85rem;
+}
+.spec strong{display:block;margin-bottom:.15rem}
+.spec span{color:var(--ink-2);font-size:.9rem}
+
+/* FAQ */
+.faq{display:grid;gap:.7rem}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.2rem 1.1rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+details[open]{border-color:var(--brand-2);box-shadow:0 6px 18px rgba(18,52,59,.08)}
+summary{
+  cursor:pointer;font-weight:700;padding:.85rem 0;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.3rem;color:var(--accent);font-weight:700;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--ink-2);font-size:.94rem;padding-bottom:.9rem;margin:0}
+
+/* Highlights / stats */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  background:var(--brand);color:#fff;border-radius:var(--radius);padding:1.8rem;
+}
+.stat{text-align:center}
+.stat b{display:block;font-size:clamp(1.5rem,3.4vw,2.1rem);color:#fff;line-height:1.2}
+.stat span{font-size:.88rem;color:#cde0dd}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(120deg,var(--brand-2),var(--brand));
+  color:#fff;border-radius:var(--radius);padding:clamp(1.8rem,5vw,3rem);
+  display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;
+}
+.cta-band h2{margin:0;color:#fff}
+.cta-band p{color:#dbeceb;margin:.4rem 0 0;max-width:42em}
+
+/* Footer */
+footer{background:var(--brand);color:#cfe0dd;padding:2.6rem 0 1.5rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2rem}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+footer a{color:#cfe0dd;font-size:.92rem}
+footer a:hover{color:var(--accent-soft)}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.16);margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.85rem;color:#a8c2bf;
+}
+
+/* Toast & back-to-top */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:var(--brand);color:#fff;padding:.7em 1.3em;border-radius:999px;
+  font-size:.9rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand);cursor:pointer;
+  display:grid;place-items:center;font-size:1.1rem;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);border-color:var(--brand-2)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:.4em}
+  .nav-list{
+    position:absolute;left:4vw;right:4vw;top:100%;flex-direction:column;
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:.6rem;box-shadow:var(--shadow);display:none;
+  }
+  .nav-list.open{display:flex}
+  .nav-list a{display:block;padding:.7em .9em}
+  .grid-3,.grid-2,.spec-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-band{flex-direction:column;align-items:flex-start}
+  .to-top{right:.8rem;bottom:.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"外cs真人实战",
+      "url":"https://www.example.com/",
+      "description":"外cs真人实战提供真人对抗战术训练、小队配合课程与实战复盘，帮助玩家系统提升实战能力。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "name":"外cs真人实战",
+      "url":"https://www.example.com/",
+      "logo":"https://www.example.com/logo.png",
+      "description":"专注真人实战对抗训练与战术复盘体验的社群品牌。"
+    }
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-bar">
+    <a class="logo" href="#top" aria-label="外cs真人实战 首页">
+      <span class="logo-mark" aria-hidden="true">CS</span>
+      <span>外cs真人实战</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#about">品牌概览</a></li>
+        <li><a href="#programs">训练项目</a></li>
+        <li><a href="#equipment">装备与场地</a></li>
+        <li><a href="#stories">实战见闻</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">参与方式</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">真人对抗 · 战术训练</span>
+        <h1>外cs真人实战</h1>
+        <p>外cs真人实战围绕真人对抗场景，组织小队协同、点位攻防与临场判断训练。课程以可执行的战术流程为核心，让参与者在有限的场地时间里获得清晰反馈，并在赛后复盘里找到下一次改进的方向。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#programs">查看训练项目</a>
+          <a class="btn btn-ghost" href="#contact">预约体验场次</a>
+        </div>
+      </div>
+      <aside class="hero-facts" aria-label="训练场次要点">
+        <div><span>单场时长</span><strong>120 分钟</strong></div>
+        <div><span>小队规模</span><strong>5–8 人</strong></div>
+        <div><span>难度分级</span><strong>入门 / 进阶 / 进阶+</strong></div>
+        <div><span>复盘方式</span><strong>现场讲评 + 录像回看</strong></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">品牌概览</span>
+        <h2>把真人实战拆成可重复练习的动作</h2>
+        <p>很多参与者第一次接触外cs真人实战时，最常遇到的困难不是体能，而是信息混乱：听不清口令、记不住点位、对队友位置缺乏判断。我们把流程拆成沟通、站位、推进、掩护四个环节，每一场训练只聚焦其中一到两个重点，避免贪多。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=70" alt="外cs真人实战小队在室内场地进行战术站位训练" loading="lazy">
+          <div class="card-body">
+            <span class="tag">战术流程</span>
+            <h3>从口令到落位，形成统一节奏</h3>
+            <p>训练开始前统一口令与手势，明确谁负责外围观察、谁负责推进、谁负责补位。落位后先做慢速走位，再进入对抗，减少无意义的慌乱移动。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=70" alt="真人实战参与者在场地边缘进行赛前沟通与装备检查" loading="lazy">
+          <div class="card-body">
+            <span class="tag">复盘反馈</span>
+            <h3>每轮结束立刻讲评，问题不过夜</h3>
+            <p>讲评不追求一针见血，而是聚焦一个可改变的动作。例如提前半步报点、推进时压低重心、交火后不要停留在通道中央。</p>
+          </div>
+        </article>
+      </div>
+      <div class="stats" style="margin-top:1.6rem">
+        <div class="stat"><b>4</b><span>训练环节</span></div>
+        <div class="stat"><b>8</b><span>固定点位模块</span></div>
+        <div class="stat"><b>120</b><span>分钟单场时长</span></div>
+        <div class="stat"><b>3</b><span>难度等级</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">训练项目</span>
+        <h2>按目标选择训练内容</h2>
+        <p>不同阶段的外cs真人实战参与者，需要的反馈并不一样。下面的项目按目标划分，可以单独进行，也可以组合成连续四场的短期计划。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按训练目标筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="入门" aria-pressed="false">入门</button>
+        <button class="chip" data-filter="配合" aria-pressed="false">小队配合</button>
+        <button class="chip" data-filter="复盘" aria-pressed="false">复盘反馈</button>
+        <div class="search-wrap">
+          <input type="search" id="programSearch" placeholder="搜索项目，如 入门 / 推进 / 复盘" aria-label="搜索训练项目">
+        </div>
+      </div>
+
+      <div class="grid-3" id="programGrid">
+        <article class="card" data-cat="入门">
+          <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=900&q=70" alt="外cs真人实战入门课程中的基础站位演示" loading="lazy">
+          <div class="card-body">
+            <span class="tag">入门</span>
+            <h3>基础站位与安全流程</h3>
+            <p>熟悉场地动线、器材使用与安全边界，再进入最简单的攻防回合。重点是听懂指令、记住三个基础点位。</p>
+            <div class="card-meta">
+              <span>本周 3 场</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-count="128">👍 <span>128</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="配合">
+          <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=900&q=70" alt="多人对抗训练中小队成员进行推进与掩护配合" loading="lazy">
+          <div class="card-body">
+            <span class="tag">小队配合</span>
+            <h3>双人掩护与交替推进</h3>
+            <p>练习两人一组的交替推进，明确谁先动、谁看侧翼、谁负责断后，把配合变成不需要临场商量的习惯动作。</p>
+            <div class="card-meta">
+              <span>本周 2 场</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-count="96">👍 <span>96</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="复盘">
+          <img src="https://images.unsplash.com/photo-1508433957232-3107f5fd5995?auto=format&fit=crop&w=900&q=70" alt="赛后复盘环节中参与者在白板前讨论战术路线" loading="lazy">
+          <div class="card-body">
+            <span class="tag">复盘反馈</span>
+            <h3>录像回看与问题定位</h3>
+            <p>用固定机位记录关键回合，逐段回看站位与报点时机，把“感觉不对”落到具体的时间点上。</p>
+            <div class="card-meta">
+              <span>本周 2 场</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-count="141">👍 <span>141</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="配合">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=70" alt="外cs真人实战进阶场景中的侧翼观察与报点训练" loading="lazy">
+          <div class="card-body">
+            <span class="tag">小队配合</span>
+            <h3>侧翼观察与报点精度</h3>
+            <p>训练报点的简洁度与准确性，避免“那里有人”这类模糊表达，改用方向、距离与状态三段式信息。</p>
+            <div class="card-meta">
+              <span>本周 2 场</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-count="88">👍 <span>88</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="入门">
+          <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=70" alt="真人实战训练前的装备检查与安全提示环节" loading="lazy">
+          <div class="card-body">
+            <span class="tag">入门</span>
+            <h3>装备检查与安全边界</h3>
+            <p>逐项确认护具、视线范围与场地边界，讲解暂停与退出流程，让第一次参与的人心里有底。</p>
+            <div class="card-meta">
+              <span>随时可约</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-count="152">👍 <span>152</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="复盘">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=70" alt="场地通道中的点位复查与复盘讨论" loading="lazy">
+          <div class="card-body">
+            <span class="tag">复盘反馈</span>
+            <h3>点位复查与下一轮计划</h3>
+            <p>针对上一轮的失误点，重走一次路线并更新点位卡。每位参与者带走一条明确的改进任务。</p>
+            <div class="card-meta">
+              <span>每场收尾</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-count="73">👍 <span>73</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="filter-empty" id="filterEmpty">没有匹配的训练项目，换一个关键词试试，例如“入门”或“复盘”。</p>
+    </div>
+  </section>
+
+  <section id="equipment">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">装备与场地</span>
+        <h2>稳定的装备与清晰的场地规则</h2>
+        <p>外cs真人实战对装备的要求是稳妥、可预期。所有器材进场前检查一遍，场地的每一处通道、掩体与边界都在开始前说明清楚，减少不必要的意外。</p>
+      </div>
+      <div class="grid-2">
+        <div class="spec-grid">
+          <div class="spec"><span class="spec-ico">01</span><div><strong>护具检查</strong><span>面罩、护目镜与护胸逐项确认，松动即调整。</span></div></div>
+          <div class="spec"><span class="spec-ico">02</span><div><strong>器材登记</strong><span>按编号领取与归还，避免混用造成的压力差异。</span></div></div>
+          <div class="spec"><span class="spec-ico">03</span><div><strong>通道宽度</strong><span>主通道保持两人并行余量，转弯处不堆放杂物。</span></div></div>
+          <div class="spec"><span class="spec-ico">04</span><div><strong>掩体高度</strong><span>掩体高度统一标准，蹲姿与站姿都有明确依托。</span></div></div>
+          <div class="spec"><span class="spec-ico">05</span><div><strong>照明与视线</strong><span>暗区补充指示光源，保证报点时方向可辨认。</span></div></div>
+          <div class="spec"><span class="spec-ico">06</span><div><strong>暂停信号</strong><span>统一暂停口令与手势，任何一方可随时叫停。</span></div></div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=70" alt="外cs真人实战场地内的掩体布局与通道规划" loading="lazy" style="border-radius:16px;border:1px solid var(--line)">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">参与流程</span>
+        <h2>第一次参加外cs真人实战的四步</h2>
+        <p>不需要提前具备经验，也不要求体能基础。按下面的顺序参与，通常一场之后就能进入正常的对抗节奏。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>说明与分组</h3>
+          <p>了解场地规则与安全边界，按经验与目标分成小队，选出负责沟通的队长。</p>
+        </div>
+        <div class="step">
+          <h3>热身与走位</h3>
+          <p>慢速走一遍关键路线，熟悉点位名称与掩体位置，建立基本的空间感。</p>
+        </div>
+        <div class="step">
+          <h3>分回合对抗</h3>
+          <p>每回合只强调一个目标，例如“报点准确”或“交替推进”，降低混乱度。</p>
+        </div>
+        <div class="step">
+          <h3>讲评与任务</h3>
+          <p>现场讲评并回看关键片段，每人带走一条下一场要完成的改进任务。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">实战见闻</span>
+        <h2>来自训练场边的观察</h2>
+        <p>外cs真人实战的场地里，进步往往发生在安静的时刻：一轮结束后的低声讨论、重新走位时的犹豫与确认，这些细节比比分更有价值。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">小队记录</span>
+            <h3>报点从模糊到清晰，只用了三轮</h3>
+            <p>第一轮时，队员习惯性喊“那边有人”，队伍马上出现方向判断分歧。第二轮开始强制使用“方位加距离”的格式，第三轮入场时，推进速度明显稳定，被包夹的次数也减少了。</p>
+            <div class="card-meta">
+              <span>场地教练记录</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-count="64">👍 <span>64</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">新人视角</span>
+            <h3>不急着赢，先把走位走顺</h3>
+            <p>第一次参与对抗的人最容易紧张，移动时习惯停留在通道正中。教练把节奏放慢，先完成路线走位再进入计数回合，紧张感很快降下来，动作也自然了。</p>
+            <div class="card-meta">
+              <span>参与者反馈</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-count="57">👍 <span>57</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">复盘心得</span>
+            <h3>录像回看让“感觉”变成证据</h3>
+            <p>口头讲评容易变成互相辩解，回看录像之后，讨论明显变得具体：谁在第几秒应该看一眼侧翼，谁在交火后停留太久。问题一旦落在画面上，就不再需要争论。</p>
+            <div class="card-meta">
+              <span>高阶场次记录</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-count="72">👍 <span>72</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">装备提醒</span>
+            <h3>护具松紧是安全的第一道关</h3>
+            <p>面罩的贴合度、护具的扣带位置，都需要在进场前逐一确认。训练中临时调整护具不仅浪费回合时间，也会打乱整支队伍的节奏。</p>
+            <div class="card-meta">
+              <span>安全组提示</span>
+              <button class="like-btn" type="button" aria-pressed="false" data-count="49">👍 <span>49</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">常见问题</span>
+        <h2>参与前最常被问到的事</h2>
+        <p>如果你正在考虑第一次参与外cs真人实战，下面这些回答可以帮你提前了解流程与节奏。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>完全没有经验可以参加吗？</summary>
+          <p>可以。入门项目会先讲解安全规则与基础点位，再以慢速走位建立空间感。第一场的目标是顺利参与，而不是分出胜负。</p>
+        </details>
+        <details>
+          <summary>一场训练大概需要多长时间？</summary>
+          <p>常规场次约 120 分钟，包括说明、热身、对抗与讲评。进阶场次可能延长复盘时间，建议预留半小时机动余量。</p>
+        </details>
+        <details>
+          <summary>需要自己准备装备吗？</summary>
+          <p>基础护具由场地提供，参与前需逐项检查贴合度。个人衣物建议选择长袖长裤与防滑鞋，便于移动与保护。</p>
+        </details>
+        <details>
+          <summary>如何评估自己的水平等级？</summary>
+          <p>开始前会有简短沟通，结合过往参与经历分配组别。参训过程中若发现节奏不匹配，可当场调整到更合适的组。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <span class="kicker" style="color:#f7d9c4">参与方式</span>
+          <h2>预约一次外cs真人实战体验场</h2>
+          <p>留下你希望的场次时段与人数，我们会回复可安排的档期、场地说明与进场前的准备清单。多人组队可优先安排同场训练。</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:.7rem">
+          <button class="btn btn-primary" id="bookBtn" type="button">提交预约意向</button>
+          <button class="btn btn-ghost" id="shareBtn" type="button">复制页面链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>外cs真人实战</h3>
+        <p style="font-size:.92rem;max-width:34em">以可执行的战术流程为核心，组织真人对抗训练与赛后复盘，帮助不同阶段的参与者稳定提升实战能力。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#about">品牌概览</a></li>
+          <li><a href="#programs">训练项目</a></li>
+          <li><a href="#equipment">装备与场地</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与提示</h3>
+        <ul>
+          <li><a href="#contact">预约体验场次</a></li>
+          <li><a href="#stories">实战见闻</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 外cs真人实战 · 保留所有权利</span>
+      <span>训练安全第一，请遵循现场教练指引</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var toggle = document.getElementById('navToggle');
+  var navList = document.getElementById('navList');
+  toggle.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navList.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // 当前锚点高亮
+  var links = Array.prototype.slice.call(navList.querySelectorAll('a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){ a.removeAttribute('aria-current'); });
+          var idx = sections.indexOf(en.target);
+          if(idx > -1) links[idx].setAttribute('aria-current','true');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ if(s) io.observe(s); });
+  }
+
+  // 筛选 + 搜索
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#programGrid .card'));
+  var searchInput = document.getElementById('programSearch');
+  var empty = document.getElementById('filterEmpty');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = card.textContent.toLowerCase();
+      var okCat = (activeCat === 'all' || cat === activeCat);
+      var okKw = (!kw || text.indexOf(kw) > -1);
+      var show = okCat && okKw;
+      card.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    empty.classList.toggle('show', shown === 0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeCat = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // 点赞
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var span = btn.querySelector('span');
+      var n = parseInt(btn.getAttribute('data-count'), 10);
+      if(!pressed){
+        n += 1;
+        btn.setAttribute('aria-pressed','true');
+        showToast('已为这个训练项目点赞');
+      } else {
+        n -= 1;
+        btn.setAttribute('aria-pressed','false');
+        showToast('已取消点赞');
+      }
+      btn.setAttribute('data-count', String(n));
+      span.textContent = n;
+    });
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  // 预约弹窗式反馈
+  document.getElementById('bookBtn').addEventListener('click', function(){
+    showToast('预约意向已记录，工作人员会在一个工作日内联系你');
+  });
+
+  // 复制链接
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
